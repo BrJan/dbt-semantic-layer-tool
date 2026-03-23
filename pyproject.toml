@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dbt-sl-tool"
+version = "0.1.0"
+description = "Guide dbt users to adopt the Semantic Layer — AI-powered generation, NL querying, MCP setup"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "anthropic>=0.40.0",
+    "click>=8.1",
+    "rich>=13.0",
+    "pyyaml>=6.0",
+    "requests>=2.32",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov",
+    "ruff",
+    "responses",
+]
+
+[project.scripts]
+dbt-sl-tool = "dbt_sl_tool.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dbt_sl_tool*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

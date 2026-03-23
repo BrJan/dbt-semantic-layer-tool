@@ -1,0 +1,2 @@
+[console_scripts]
+dbt-sl-tool = dbt_sl_tool.cli:cli
